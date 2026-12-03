@@ -1,0 +1,514 @@
+/* Shared styles for the Kona Digital practice site (loaded after Bootstrap 5). */
+
+:root {
+  --kona-navy: #000b61;
+  --kona-purple: #6a4bd6;
+  --kona-blue: #2f6fc4;
+  --kona-muted: #5c6370;
+  --kona-gradient: linear-gradient(90deg, #4e3bbf, #a928d8);
+  --kona-focus: #f58220;
+}
+
+body {
+  overflow-x: hidden;
+}
+
+/* ---------- Generic helpers ---------- */
+
+:focus-visible {
+  outline: 3px solid var(--kona-focus);
+  outline-offset: 2px;
+}
+
+.skip-link:focus {
+  position: fixed;
+  top: 0.5rem;
+  left: 0.5rem;
+  z-index: 2000;
+  padding: 0.5rem 1rem;
+  background: #fff;
+  color: var(--kona-navy);
+}
+
+.text-navy {
+  color: var(--kona-navy);
+}
+
+.text-kona-muted {
+  color: var(--kona-muted);
+}
+
+.section {
+  padding-block: clamp(3rem, 8vw, 6rem);
+}
+
+.section-title {
+  font-size: clamp(2rem, 5vw, 3.125rem);
+  font-weight: 500;
+}
+
+.section-title--blue {
+  color: var(--kona-blue);
+}
+
+.section-title--purple {
+  color: var(--kona-purple);
+}
+
+/* Shown in place of an image whose file could not be loaded (see js/main.js). */
+.img-fallback {
+  display: inline-block;
+  font-weight: 700;
+  color: var(--kona-navy);
+}
+
+/* ---------- Buttons and labels ---------- */
+
+.btn-gradient {
+  border: 0;
+  background: var(--kona-gradient);
+  color: #fff;
+}
+
+.btn-gradient:hover,
+.btn-gradient:focus-visible,
+.btn-gradient:active {
+  background: var(--kona-gradient);
+  color: #fff;
+  filter: brightness(1.15);
+}
+
+.btn-outline-navy {
+  border: 1px solid var(--kona-navy);
+  color: var(--kona-navy);
+}
+
+.btn-outline-navy:hover {
+  background: var(--kona-navy);
+  color: #fff;
+}
+
+.pill {
+  display: inline-block;
+  padding: 0.5rem 1.5rem;
+  border-radius: 30px;
+  background: linear-gradient(90deg, #eceaf8 0%, #e9c4e6 28.28%, #d2cde2 63.13%, #eaedfb 100%);
+  color: var(--kona-navy);
+  font-size: 1.125rem;
+}
+
+.pill--bright {
+  background: linear-gradient(90deg, #8d65e9 0%, #5391e4 48.99%, #6bcd94 100%);
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.pill--pink {
+  border-radius: 10px;
+  background: #ffebeb;
+}
+
+.check-list {
+  padding: 0;
+  list-style: none;
+  font-size: 1.0625rem;
+}
+
+.check-list li {
+  margin-bottom: 0.5rem;
+}
+
+.check-list li::before {
+  content: "\2713";
+  margin-right: 0.5rem;
+  color: #a928d8;
+  font-weight: 700;
+}
+
+/* ---------- Header and navigation ---------- */
+
+.site-header {
+  position: relative;
+  z-index: 10;
+  background: #fff;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+}
+
+.brand-logo {
+  width: auto;
+  max-height: 48px;
+}
+
+.site-header .nav-link {
+  color: var(--kona-navy);
+}
+
+.site-header .nav-link[aria-current="page"] {
+  font-weight: 700;
+}
+
+/* ---------- Contact dialog ---------- */
+
+.contact-dialog {
+  width: min(92vw, 400px);
+  padding: 0;
+  border: 1px solid #888;
+  border-radius: 0.5rem;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2), 0 6px 20px rgba(0, 0, 0, 0.19);
+}
+
+.contact-dialog[open] {
+  animation: dialog-in 0.4s ease-out;
+}
+
+.contact-dialog::backdrop {
+  background: rgba(0, 0, 0, 0.75);
+}
+
+.contact-dialog__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 15px 20px;
+  background-image: linear-gradient(to right, #b2532a 0%, #5a39c2 60%, #9e2ad5 100%);
+}
+
+.contact-dialog__header h2 {
+  margin: 0;
+  font-size: 1.5rem;
+  color: #fff;
+}
+
+.contact-dialog__body {
+  padding: 20px;
+}
+
+.contact-dialog .form-control {
+  background-color: #f5f8fa;
+}
+
+@keyframes dialog-in {
+  from {
+    opacity: 0;
+    transform: translateY(-2rem);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ---------- Floating "call us" widget ---------- */
+
+.call-widget {
+  position: fixed;
+  right: 18px;
+  bottom: 80px;
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.75rem;
+}
+
+.call-toggle {
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  padding: 0;
+  border: 0;
+  border-radius: 200px 200px 200px 35px;
+  background: rgb(162, 41, 214);
+  color: #fff;
+}
+
+.call-toggle svg {
+  width: 28px;
+  height: 28px;
+}
+
+.call-popup {
+  overflow: hidden;
+  border: 1px solid #ccc;
+  border-radius: 0 0 25px 25px;
+  background: #fff;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  text-align: center;
+}
+
+.call-popup p {
+  margin: 0;
+}
+
+.call-popup__title {
+  padding: 9px 2.5rem;
+  background-image: linear-gradient(-225deg, #a429d7 55%, #b85a12);
+  color: #fff;
+  font-size: 1.125rem;
+}
+
+.call-popup__number {
+  padding: 1rem;
+  font-size: 1.375rem;
+}
+
+/* ---------- Home page ---------- */
+
+.hero {
+  padding: clamp(3rem, 10vw, 8rem) 1rem 2rem;
+  text-align: center;
+}
+
+.hero__title {
+  font-size: clamp(2.25rem, 6vw, 4.375rem);
+  font-weight: 800;
+}
+
+.hero-bg {
+  height: clamp(14rem, 45vh, 34rem);
+  background:
+    url("https://kona-digital.com/images/herobg.jpg") bottom center / cover no-repeat,
+    linear-gradient(180deg, #eef0fb, #d9def5);
+}
+
+.product-cards {
+  position: relative;
+  margin-top: -5rem;
+}
+
+.product-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 15px;
+  border-radius: 10px;
+  background: #fff;
+  box-shadow: 10px 10px 20px 1px rgba(0, 0, 0, 0.5);
+}
+
+.product-card__media {
+  overflow: hidden;
+  border-radius: 6px;
+}
+
+.product-card__media img {
+  width: 100%;
+  height: auto;
+  transition: transform 0.3s ease;
+}
+
+.product-card:hover .product-card__media img {
+  transform: scale(1.15);
+}
+
+@media (min-width: 768px) {
+  .product-cards {
+    margin-top: -7rem;
+  }
+
+  .product-card--raised {
+    transform: translateY(-7rem);
+  }
+}
+
+.industries {
+  position: relative;
+  isolation: isolate;
+  box-shadow: 10px 10px 20px 1px rgba(0, 0, 0, 0.5);
+}
+
+.industries__item {
+  padding: 35px 1.5rem 40px;
+  text-align: center;
+}
+
+@media (min-width: 768px) {
+  .industries__item:nth-child(odd) {
+    border-right: 2px solid #dedede;
+  }
+
+  .industries__item:nth-child(-n + 2) {
+    border-bottom: 2px solid #dedede;
+  }
+}
+
+/* Decorative animated line drawn behind a section. */
+.rope-line {
+  position: absolute;
+  top: 40%;
+  left: 0;
+  z-index: -1;
+  width: 100%;
+  pointer-events: none;
+  animation: float 6s ease infinite;
+}
+
+@keyframes float {
+  50% {
+    transform: translateY(-50px);
+  }
+}
+
+.testimonial {
+  height: 100%;
+  margin: 0;
+  padding: 1rem;
+  border: 2px solid #dedede;
+}
+
+.testimonial img {
+  width: 4rem;
+  height: 4rem;
+}
+
+.locations {
+  position: relative;
+  isolation: isolate;
+}
+
+.locations img {
+  max-width: 100%;
+  height: auto;
+  max-height: 320px;
+}
+
+.trusted-accent {
+  color: #7a5cb0;
+}
+
+/* ---------- FAQ ---------- */
+
+.faq {
+  max-width: 56rem;
+}
+
+.faq .accordion-button {
+  padding-block: 1.25rem;
+  font-size: 1.25rem;
+  font-weight: 500;
+}
+
+/* ---------- Contact call-to-action and footer ---------- */
+
+.connect {
+  margin-top: clamp(4rem, 10vw, 12rem);
+  background: linear-gradient(1deg, #e4edf5, #fff);
+}
+
+.connect__title {
+  font-size: clamp(2rem, 5vw, 2.5rem);
+}
+
+.site-footer {
+  padding-block: 4rem 2rem;
+  font-size: 0.95rem;
+}
+
+.site-footer h2 {
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.site-footer ul {
+  padding: 0;
+  list-style: none;
+}
+
+.site-footer a {
+  color: var(--kona-navy);
+}
+
+/* ---------- Products page ---------- */
+
+.products-hero {
+  background:
+    url("https://kona-digital.com/images/productbanner.jpg") top left / 60% 100% no-repeat,
+    linear-gradient(90deg, #f3f1fd 60%, #fff 60%);
+}
+
+.feature img {
+  max-width: 100%;
+  height: auto;
+}
+
+.feature h3 {
+  font-size: 1.5rem;
+}
+
+.blue-bg {
+  background: linear-gradient(180deg, #f0f9f8 0%, rgba(240, 249, 248, 0) 100%);
+}
+
+/* ---------- Services page ---------- */
+
+.services-hero {
+  background: linear-gradient(180deg, #e4e5f2 0%, #fff 100%);
+}
+
+.services-hero h1 {
+  color: #5b35c9;
+  font-size: clamp(1.75rem, 4vw, 2.5rem);
+}
+
+.service-row + .service-row {
+  margin-top: clamp(3rem, 8vw, 9rem);
+}
+
+.service-row p {
+  margin: 20px 0;
+  font-size: clamp(1.125rem, 2vw, 1.5rem);
+  line-height: 1.65;
+}
+
+.service-row img,
+.split img {
+  max-width: 100%;
+  height: auto;
+  max-height: 25rem;
+}
+
+/* ---------- Solutions page ---------- */
+
+.solutions-hero-text {
+  background: url("https://kona-digital.com/images/blur1.png") top center no-repeat;
+}
+
+.solutions-hero-text h1 {
+  margin: 20px 0 10px;
+  color: var(--kona-purple);
+  font-size: clamp(2.25rem, 5vw, 3.75rem);
+  font-weight: 500;
+  line-height: 1.1;
+}
+
+.write-for-you {
+  background: url("https://kona-digital.com/images/whatcanbg.svg") left center no-repeat;
+}
+
+.platforms img {
+  max-width: 100%;
+  height: auto;
+}
+
+/* ---------- Motion preferences ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* ---------- Late additions ---------- */
+
+.footer-logo {
+  max-height: 30px;
+}
+
+.products-hero__title {
+  color: #272657;
+}

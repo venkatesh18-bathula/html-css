@@ -1,589 +1,289 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Products</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-    <style>
-        .imagee {
-            position: fixed;
-            bottom: 80px;
-            right: 18px;
-            border: 1px solid black;
-            padding: 19px;
-            border-radius: 50px;
-            background: rgb(162, 41, 214);
-            border: none;
-            border-radius: 200px 200px 200px 35px;
-            -moz-border-radius: 200px 200px 200px 35px;
-            -webkit-border-radius: 200px 200px 200px 35px;
-            border: 0px solid #000000;
-        }
-
-        .bgcol {
-            background-image: url(https://kona-digital.com/images/productbanner.jpg);
-            background-position: top center;
-            background-repeat: no-repeat;
-            background-size: cover;
-            width: 60%;
-            height: 100vh;
-            margin-top: 18px;
-            margin-right: 20px;
-        }
-
-        body {
-            font-family: Poppins, sans-serif;
-
-        }
-
-        .bluebg {
-            background: linear-gradient(180deg, #F0F9F8 0%, rgba(240, 249, 248, 0) 100%);
-            height: 100vh;
-            /* padding-top: 120px;
-            padding-bottom: 120px; */
-        }
-        .modal {
-            display: none;
-            position: fixed;
-            z-index: 1;
-            left: 0;
-            top: 0;
-            width: 100%;
-            height: 100%;
-            overflow: auto;
-            background-color: rgb(0, 0, 0);
-            background-color: rgba(0, 0, 0, 0.4);
-        }
-
-        .modal-content {
-            position: relative;
-            background-color: #fefefe;
-            margin: auto;
-            padding: 0px;
-            border: 1px solid #888;
-            width: 50%;
-            height: 65%;
-            max-width: 400px;
-            box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2), 0 6px 20px 0 rgba(0, 0, 0, 0.19);
-            animation-name: animatetop;
-            animation-duration: 0.4s;
-        }
-
-        @keyframes animatetop {
-            from {
-                top: -300px;
-                opacity: 0;
-            }
-
-            to {
-                top: 0;
-                opacity: 1;
-            }
-        }
-
-        .close {
-            position: absolute;
-            right: 10px;
-            top: 10px;
-            color: #aaa;
-            font-size: 28px;
-            font-weight: bold;
-        }
-
-        .close:hover,
-        .close:focus {
-            color: black;
-            text-decoration: none;
-            cursor: pointer;
-        }
-        /* Hide dropdown menu by default */
-.dropdown-menu {
-    display: none;
-    position: absolute;
-    z-index: 1000; /* Adjust z-index as needed */
-}
-
-/* Show dropdown menu on hover */
-.nav-item.dropdown:hover .dropdown-menu {
-    display: block;
-}
-
-/* Style dropdown items */
-.dropdown-menu li {
-    list-style-type: none;
-}
-
-.dropdown-menu li a {
-    display: block;
-    padding: 10px 15px;
-    text-decoration: none;
-    color: #333; /* Adjust text color */
-}
-
-.dropdown-menu li a:hover {
-    background-color: #f0f0f0; /* Adjust hover background color */
-}
-.whatsapp-icon {
-    cursor: pointer;
-    width: 10px; /* Adjust size as needed */
-}
-
-.popup {
-    display: none;
-    position: fixed;
-    top: 25rem;
-    right: -80px;
-    transform: translateX(-50%);
-    padding: 0px;
-    background-color: #fff;
-    border: 1px solid #ccc;
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-    z-index: 1000;
-    text-align: center;
-}
-
-.popup p {
-    margin: 0px 0;
-}
-
-.popup::before {
-    content: '';
-    position: absolute;
-    bottom: -10px; /* Adjust to position the arrow */
-    left: 50%;
-    transform: translateX(-50%);
-    border-width: 10px;
-    border-style: solid;
-    border-color: #fff transparent transparent transparent;
-}
-
-    </style>
-
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Practice recreation of the Kona Digital CRM product page: features, insights and FAQ.">
+  <title>Products | Kona Digital (practice clone)</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+    integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+  <link rel="stylesheet" href="../css/styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous" defer></script>
+  <script src="../js/main.js" defer></script>
 </head>
-
 <body>
-    <div class="pop">
+  <a class="visually-hidden-focusable skip-link" href="#main">Skip to main content</a>
 
-        <!-- The Modal -->
-        <div id="myModal" class="modal">
-            <!-- Modal content -->
-            <div class="modal-content">
-                <div
-                    style="background-image: linear-gradient(to right, #ff9b71 0%, #5a39c2 60%, #9e2ad5 100%);padding: 15px 20px;">
-                    <h2 style="font-size: 1.5rem;color: #fff;">Start Now</h2>
-
-                    <span class="close mr--5">&times;</span>
-                </div>
-                <form style="width: 100%;padding: 20px;">
-                    <div class="form-group mb-2">
-                        <label for="pwd" style="margin-bottom: 5px;font-size: 20px;">Name:</label>
-                        <input type="text" class="form-control py-2" id="pwd" placeholder="Name"
-                            style="background-color: #f5f8fa;">
-                    </div>
-                    <div class="form-group mb-2">
-                        <label for="email" style="margin-bottom: 5px;font-size: 20px;">Email:</label>
-                        <input type="email" class="form-control py-2" id="email" placeholder=" email"
-                            style="background-color: #f5f8fa;">
-                    </div>
-
-                    <div class="form-group mb=2">
-                        <label for="phone" class="mr-3" style="margin-bottom: 5px;font-size: 20px;">Phone:</label>
-                        <input type="tel" class="form-control py-2" id="phone" placeholder=" phone number"
-                            style="background-color: #f5f8fa;">
-                    </div>
-
-                    <button type="submit" class="btn  mt-4 py-2"
-                        style="padding-left:150px;padding-right: 150px;text-align: center;background: linear-gradient(90deg, #4e3bbf, #a928d8);color: #fff;">SUBMIT</button>
-                </form>
-            </div>
+  <header class="site-header">
+    <nav class="navbar navbar-expand-lg" aria-label="Main">
+      <div class="container">
+        <a class="navbar-brand" href="../index.html">
+          <img src="https://kona-digital.com/images/logo.png" alt="Kona Digital" class="brand-logo">
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#main-nav"
+          aria-controls="main-nav" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse justify-content-end" id="main-nav">
+          <ul class="navbar-nav align-items-lg-center">
+          <li class="nav-item"><a class="nav-link px-lg-3" href="../index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link px-lg-3" href="products.html" aria-current="page">Products</a></li>
+          <li class="nav-item"><a class="nav-link px-lg-3" href="solutions.html">Solutions</a></li>
+          <li class="nav-item"><a class="nav-link px-lg-3" href="services.html">Services</a></li>
+            <li class="nav-item ms-lg-2 my-2 my-lg-0">
+              <button type="button" class="btn btn-gradient rounded px-3" data-open-contact>Start Now</button>
+            </li>
+          </ul>
         </div>
+      </div>
+    </nav>
+  </header>
+
+  <dialog id="contact-dialog" class="contact-dialog" aria-labelledby="contact-title">
+    <div class="contact-dialog__header">
+      <h2 id="contact-title">Start Now</h2>
+      <button type="button" class="btn-close btn-close-white" data-close-dialog aria-label="Close"></button>
     </div>
-    <div class="image">
-        <div class="whatsapp-container">
-            <div id="whatsapp-icon" class="whatsapp-icon">
-                <img src="https://kona-digital.com/images/call_o_o.png" class="imagee">
-            </div>
-            <div id="popup" class="popup"
-                style="border-bottom-left-radius: 25px;border-bottom-right-radius: 25px; margin-right:-50px;  margin-bottom:580px;">
-                <p class="px-5"
-                    style="background-image: linear-gradient(-225deg, #a429d7 55%, #f58220);padding: 9px;font-size: 18px;color: white;">
-                    Call Us (Or) WhatsApp Us</p>
-                <p style="font-size: 22px;padding-top:8%;padding-bottom:8%;padding-left:0%">+91 9515175551</p>
-            </div>
+    <!-- No backend: method="dialog" just closes the dialog once the fields are valid. -->
+    <form method="dialog" class="contact-dialog__body">
+      <div class="mb-3">
+        <label for="contact-name" class="form-label fs-5">Name</label>
+        <input type="text" class="form-control py-2" id="contact-name" name="name" autocomplete="name" required>
+      </div>
+      <div class="mb-3">
+        <label for="contact-email" class="form-label fs-5">Email</label>
+        <input type="email" class="form-control py-2" id="contact-email" name="email" autocomplete="email" required>
+      </div>
+      <div class="mb-3">
+        <label for="contact-phone" class="form-label fs-5">Phone</label>
+        <input type="tel" class="form-control py-2" id="contact-phone" name="phone" autocomplete="tel">
+      </div>
+      <button type="submit" class="btn btn-gradient w-100 mt-3 py-2">Submit</button>
+    </form>
+  </dialog>
+
+  <div class="call-widget">
+    <div id="call-popup" class="call-popup" hidden>
+      <p class="call-popup__title">Call Us (Or) WhatsApp Us</p>
+      <p class="call-popup__number"><a href="tel:+919515175551">+91&nbsp;9515175551</a></p>
+    </div>
+    <button type="button" class="call-toggle" aria-expanded="false" aria-controls="call-popup"
+      aria-label="Call or WhatsApp us">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false">
+        <path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/>
+      </svg>
+    </button>
+  </div>
+
+  <main id="main">
+    <section class="products-hero section" aria-labelledby="hero-title">
+      <div class="container">
+        <div class="row align-items-center g-5">
+          <div class="col-lg-7">
+            <h1 id="hero-title" class="products-hero__title display-5 fw-medium mb-4">Empower your institution’s
+              credence with the most versatile CRM software.</h1>
+            <p>Reinforce the trust among your prospective audience and enhance the customer experience multifold with
+              Kona’s CRM software. Take your customer support and relationship management operations to the next
+              level.</p>
+            <button type="button" class="btn btn-gradient rounded px-4 py-2" data-open-contact>Ask for free demo</button>
+          </div>
+          <div class="col-lg-5 text-center">
+            <img src="https://kona-digital.com/images/pbanner.jpg" alt="" class="img-fluid">
+          </div>
         </div>
-    </div>
-    <div class="container-fluid">
-        <div class="row mt-0 pt-0"
-            style="border-bottom: 1px solid rgba(0, 0, 0, 0.21); padding:5px;border: none; box-shadow: 0px 2px 5px rgba(0, 0, 0, 0.2);">
-            <div class="col-sm-6">
-                <a href="home.html"><img src="https://kona-digital.com/images/logo.png" style="width:40%;height:auto; margin-left: 100px;"></a>
-            </div>
-            <div class="col-sm-6">
-                <nav class="navbar navbar-expand-lg ">
-                    <div class="container-fluid">
+      </div>
+    </section>
 
-                        <div class="collapse navbar-collapse" id="navbarNavDropdown">
-                            <ul class="navbar-nav bg-none" style="margin-top: 10px;">
-
-                                <li class="nav-item dropdown mx-2">
-                                    <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown"
-                                        aria-expanded="false">
-                                        Products
-                                    </a>
-                                    <ul class="dropdown-menu">
-                                        <li><a class="dropdown-item" href="#">LMS</a></li>
-                                        <li><a class="dropdown-item" href="#">CRM</a></li>
-                                        <li><a class="dropdown-item" href="#">HRMS</a></li>
-                                    </ul>
-                                </li>
-                                <li class="nav-item dropdown mx-2">
-                                    <a class="nav-link dropdown-toggle" href="solutions.html" role="button" 
-                                        aria-expanded="false">
-                                        solutions
-                                    </a>
-                                    <ul class="dropdown-menu">
-                                        <li><a class="dropdown-item" href="#">Educational Institutions</a></li>
-                                        <li><a class="dropdown-item" href="#">Another action</a></li>
-                                    </ul>
-                                </li>
-                                <li class="nav-item dropdown mx-2">
-                                    <a class="nav-link dropdown-toggle" href="services.html" role="button" 
-                                        aria-expanded="false">
-                                        Services
-                                    </a>
-                                    <ul class="dropdown-menu">
-                                        <li><a class="dropdown-item" href="#">Sales</a></li>
-                                        <li><a class="dropdown-item" href="#">Services</a></li>
-                                        <li><a class="dropdown-item" href="#"> Marketing</a></li>
-                                    </ul>
-                                </li>
-                                <li class="nav-item">
-                                    <a class="nav-link text-dark mx-3" href="#">Resources </a>
-                                </li>
-                                <button class="rounded text-white px-3" id="openModalBtn"
-                                    style="background:linear-gradient(90deg, #4e3bbf, #a928d8);border: none;">Start
-                                    Now</button>
-                            </ul>
-                        </div>
-                    </div>
-                </nav>
-
-            </div>
+    <section class="section" aria-labelledby="features-title">
+      <div class="container text-center">
+        <h2 id="features-title" class="section-title section-title--blue">Here’s what Kona’s CRM<br> can do for you</h2>
+        <p class="text-navy">A well-rounded Customer Relationship Management (CRM) software that does more than just
+          managing your customer relationships while you manage your more pressing tasks.</p>
+        <div class="row g-5 mt-4">
+          <div class="col-sm-6 col-lg-4 feature">
+            <img src="https://kona-digital.com/images/f1.png" alt="">
+            <h3 class="text-navy mt-2">Capture leads</h3>
+            <p>Intuitive lead gathering capability that enables you to contact your potential leads with ease and
+              convert them into rewarding customers.</p>
+          </div>
+          <div class="col-sm-6 col-lg-4 feature">
+            <img src="https://kona-digital.com/images/f2.png" alt="">
+            <h3 class="text-navy mt-2">Dashboard</h3>
+            <p>Intuitive lead gathering capability that enables you to contact your potential leads with ease and
+              convert them into rewarding customers.</p>
+          </div>
+          <div class="col-sm-6 col-lg-4 feature">
+            <img src="https://kona-digital.com/images/f3.png" alt="">
+            <h3 class="text-navy mt-2">Qualify and prioritize</h3>
+            <p>Intuitive lead gathering capability that enables you to contact your potential leads with ease and
+              convert them into rewarding customers.</p>
+          </div>
+          <div class="col-sm-6 col-lg-4 feature">
+            <img src="https://kona-digital.com/images/f3.png" alt="">
+            <h3 class="text-navy mt-2">Lead Activity</h3>
+            <p>Intuitive lead gathering capability that enables you to contact your potential leads with ease and
+              convert them into rewarding customers.</p>
+          </div>
+          <div class="col-sm-6 col-lg-4 feature">
+            <img src="https://kona-digital.com/images/f4.png" alt="">
+            <h3 class="text-navy mt-2">Track Leads Status</h3>
+            <p>Intuitive lead gathering capability that enables you to contact your potential leads with ease and
+              convert them into rewarding customers.</p>
+          </div>
+          <div class="col-sm-6 col-lg-4 feature">
+            <img src="https://kona-digital.com/images/f1.png" alt="">
+            <h3 class="text-navy mt-2">Send Email &amp; SMS</h3>
+            <p>Intuitive lead gathering capability that enables you to contact your potential leads with ease and
+              convert them into rewarding customers.</p>
+          </div>
         </div>
-    </div>
-    <div class="bgcol ">
-        <div class="container d-flex justify-content center" style="gap:25px">
+      </div>
+    </section>
 
-            <div class="col-sm-8" style="margin-left: 10rem; margin-top: 5rem;">
-                <h2 style="font-size: 40px;color:#272657;margin-bottom: 40px;font-weight: 500;">Empower your<br>
-                    institution’s credence with<br>the most versatile CRM<br> software.</h2>
-                <p>Reinforce the trust among your prospective audience and enhance the customer experience
-                    multifold with Kona’s CRM software. Take your customer support and relationship management
-                    operations to the next level.</p>
-                <button class="px-4 py-2 rounded  text-white"
-                    style="background:linear-gradient(90deg, #4e3bbf, #a928d8);border: none;">Ask for free
-                    demo</button>
-            </div>
-            <div class="col-sm-4" style="margin-top: 11rem;margin-left: 8rem;">
-                <img src="https://kona-digital.com/images/pbanner.jpg" style="height: 50vh;">
-            </div>
-
-
+    <section class="blue-bg section" aria-labelledby="insights-title">
+      <div class="container">
+        <div class="row align-items-center g-5">
+          <div class="col-md-6">
+            <span class="pill pill--bright">Insights and Updates</span>
+            <h2 id="insights-title" class="section-title section-title--blue mt-3">AICopy is built for <br>everyone.</h2>
+            <p>Track user behavior, sales revenue, and other key metrics essential to your business's success.</p>
+            <ul class="check-list">
+              <li>Customer Balance</li>
+              <li>Template Category Access</li>
+              <li>User Spending</li>
+            </ul>
+          </div>
+          <div class="col-md-6 split">
+            <img src="https://kona-digital.com/images/ai.png" alt="">
+          </div>
         </div>
-    </div>
-    <div class="container " style='text-align:center'>
-        <h2 style="color: rgb(82, 145, 227);font-size: 50px;font-weight: 500;margin-top: 20px;margin-bottom:10px;">
-            Here’s what Kona’s CRM<br>
-            can do for you</h2>
-        <p style="color: rgb(0, 11, 97);">A well-rounded Customer Relationship Management (CRM) software that does
-            more<br>
-            than just managing your customer relationships while you manage your more pressing tasks.</p>
-    </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="faq-title">
+      <h2 id="faq-title" class="text-center fw-semibold text-navy mb-5 display-6">Q&amp;A</h2>
+      <div class="container faq">
+        <div class="accordion" id="faq">
+        <div class="accordion-item">
+          <h3 class="accordion-header">
+            <button class="accordion-button" type="button" data-bs-toggle="collapse"
+              data-bs-target="#faq-1" aria-expanded="true" aria-controls="faq-1">
+              End-to-end encryption for business messages for iOS Devices #1
+            </button>
+          </h3>
+          <div id="faq-1" class="accordion-collapse collapse show" data-bs-parent="#faq">
+            <div class="accordion-body">
+              pariatur cliche reprehenderit, enim eiusmod high life accusamus terry richardson ad squid. 3 wolf moon officia aute, non cupidatat skateboard dolor brunch. Food truck quinoa nesciunt laborum eiusmod. Brunch 3 wolf moon tempor, sunt aliqua put a bird on it squid single-origin coffee nulla assumenda shoreditch et.
+            </div>
+          </div>
+        </div>
+        <div class="accordion-item">
+          <h3 class="accordion-header">
+            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+              data-bs-target="#faq-2" aria-expanded="false" aria-controls="faq-2">
+              Sending media, documents, location and contacts
+            </button>
+          </h3>
+          <div id="faq-2" class="accordion-collapse collapse" data-bs-parent="#faq">
+            <div class="accordion-body">
+              pariatur cliche reprehenderit, enim eiusmod high life accusamus terry richardson ad squid. 3 wolf moon officia aute, non cupidatat skateboard dolor brunch. Food truck quinoa nesciunt laborum eiusmod. Brunch 3 wolf moon tempor, sunt aliqua put a bird on it squid single-origin coffee nulla assumenda shoreditch et.
+            </div>
+          </div>
+        </div>
+        <div class="accordion-item">
+          <h3 class="accordion-header">
+            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+              data-bs-target="#faq-3" aria-expanded="false" aria-controls="faq-3">
+              Get insights on key metrics like response time and issue volume
+            </button>
+          </h3>
+          <div id="faq-3" class="accordion-collapse collapse" data-bs-parent="#faq">
+            <div class="accordion-body">
+              pariatur cliche reprehenderit, enim eiusmod high life accusamus terry richardson ad squid. 3 wolf moon officia aute, non cupidatat skateboard dolor brunch. Food truck quinoa nesciunt laborum eiusmod. Brunch 3 wolf moon tempor, sunt aliqua put a bird on it squid single-origin coffee nulla assumenda shoreditch et.
+            </div>
+          </div>
+        </div>
+        <div class="accordion-item">
+          <h3 class="accordion-header">
+            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+              data-bs-target="#faq-4" aria-expanded="false" aria-controls="faq-4">
+              Calling unavailable in some countries
+            </button>
+          </h3>
+          <div id="faq-4" class="accordion-collapse collapse" data-bs-parent="#faq">
+            <div class="accordion-body">
+              pariatur cliche reprehenderit, enim eiusmod high life accusamus terry richardson ad squid. 3 wolf moon officia aute, non cupidatat skateboard dolor brunch. Food truck quinoa nesciunt laborum eiusmod. Brunch 3 wolf moon tempor, sunt aliqua put a bird on it squid single-origin coffee nulla assumenda shoreditch et.
+            </div>
+          </div>
+        </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="connect" aria-labelledby="connect-title">
+      <div class="container">
+        <div class="row align-items-center">
+          <div class="col-md-6 text-center py-5">
+            <h2 id="connect-title" class="connect__title text-navy">Let’s connect.</h2>
+            <p>Whether you have a groundbreaking idea or a challenging project in mind, AI Hub is here to make it a
+              reality.</p>
+            <button type="button" class="btn btn-gradient rounded px-4 py-2" data-open-contact>Send Message</button>
+          </div>
+          <div class="col-md-6 text-center">
+            <img src="https://kona-digital.com/images/connect.png" alt="" class="img-fluid">
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
     <div class="container">
-        <div class="row" style="text-align: center; margin-top: 8rem;">
-            <div class="col-sm-4">
-                <img src="https://kona-digital.com/images/f1.png" alt="">
-                <h4 style="color: rgb(0, 11, 97);">Capture leads</h4>
-                <p>Intuitive lead gathering capability that<br> enables you to contact your potential<br> leads with
-                    ease and convert them into <br>rewarding customers.</p>
-            </div>
-            <div class="col-sm-4">
-                <img src="https://kona-digital.com/images/f2.png" alt="">
-                <h4 style="color: rgb(0, 11, 97);">Dashboard</h2>
-                    <p>Intuitive lead gathering capability that<br> enables you to contact your potential<br> leads
-                        with
-                        ease and convert them into <br>rewarding customers.</p>
-            </div>
-            <div class="col-sm-4">
-                <img src="https://kona-digital.com/images/f3.png" alt="">
-                <h4 style="color: rgb(0, 11, 97);">Qualify and prioritize</h2>
-                    <p>Intuitive lead gathering capability that<br> enables you to contact your potential<br> leads
-                        with
-                        ease and convert them into <br>rewarding customers.</p>
-            </div>
+      <div class="row g-4">
+        <div class="col-lg-4">
+          <img src="https://kona-digital.com/images/ftlog.png" alt="Kona Digital" class="footer-logo">
+          <p class="small mt-2">At our company, we are dedicated to supporting you in the seamless creation of
+            exceptional content that is both efficient and high in quality. Our expert team and advanced AI-powered
+            tools work hand in hand to assist you in effortlessly producing top-notch content that captivates your
+            audience.</p>
         </div>
-        <div class="row" style="text-align: center; margin-top: 2rem;">
-            <div class="col-sm-4">
-                <img src="https://kona-digital.com/images/f3.png" alt="">
-                <h4 style="color: rgb(0, 11, 97);">Lead Activity</h2>
-                    <p>Intuitive lead gathering capability that<br> enables you to contact your potential<br> leads
-                        with
-                        ease and convert them into <br>rewarding customers.</p>
-            </div>
-            <div class="col-sm-4">
-                <img src="https://kona-digital.com/images/f4.png" alt="">
-                <h4 style="color: rgb(0, 11, 97);">Track Leads Status</h2>
-                    <p>Intuitive lead gathering capability that<br> enables you to contact your potential<br> leads
-                        with
-                        ease and convert them into <br>rewarding customers.</p>
-            </div>
-            <div class="col-sm-4">
-                <img src="https://kona-digital.com/images/f1.png" alt="">
-                <h4 style="color: rgb(0, 11, 97);">Send Email & SMS</h2>
-                    <p>Intuitive lead gathering capability that<br> enables you to contact your potential<br> leads
-                        with
-                        ease and convert them into <br>rewarding customers.</p>
-            </div>
+        <nav class="col-lg-5" aria-label="Footer">
+          <div class="row">
+          <div class="col-6 col-md-4">
+            <h2><a href="products.html">Products</a></h2>
+            <ul>
+              <li>LMS</li>
+              <li>CRM</li>
+              <li>HRMS</li>
+            </ul>
+          </div>
+          <div class="col-6 col-md-4">
+            <h2><a href="solutions.html">Solutions</a></h2>
+            <ul>
+              <li>LMS</li>
+              <li>CRM</li>
+              <li>HRMS</li>
+            </ul>
+          </div>
+          <div class="col-6 col-md-4">
+            <h2><a href="services.html">Services</a></h2>
+            <ul>
+              <li>LMS</li>
+              <li>CRM</li>
+              <li>HRMS</li>
+            </ul>
+          </div>
+          </div>
+        </nav>
+        <div class="col-lg-3 text-center">
+          <img src="https://kona-digital.com/images/fticon.png.png" alt="" class="img-fluid">
         </div>
+      </div>
+      <p class="small text-kona-muted border-top pt-3 mt-4 mb-0">
+        Unofficial practice recreation of the Kona Digital website, built for learning HTML, CSS and Bootstrap.
+      </p>
     </div>
-    <div class="bluebg">
-        <div class="container">
-            <div class="row" style="padding-top: 120px;padding-bottom: 120px;">
-                <div class="col-sm-6" style="text-align: start;margin-top: 2rem;padding-left:10rem;">
-                    <button
-                        style="color:white;background: linear-gradient(90deg, #8D65E9 0%, #5391E4 48.99%, #6BCD94 100%);padding:10px 20px;border-radius: 10px;border:none">Insights
-                        and Updates</button>
-                    <h1
-                        style="color: rgb(82, 145, 227);font-size: 50px;font-weight: 500;margin-top: 20px;margin-bottom:10px;">
-                        AICopy is built for <br> everyone.</h1>
-                    <p>Track user behavior, sales revenue, and other key metrics<br> essential your business's
-                        success.
-                    </p>
-                    <p style="font-size: 17px" ;><i class="fa-solid fa-circle-check" style="color:#a928d8;"></i>
-                        Customer Balance</p>
-                    <p style="font-size: 17px" ;><i class="fa-solid fa-circle-check" style="color:#a928d8;"></i>
-                        Template Category Access</p>
-                    <p style="font-size: 17px" ;><i class="fa-solid fa-circle-check" style="color:#a928d8;"></i>
-                        User
-                        Spending</p>
-
-
-
-                </div>
-                <div class="col-sm-6" style="margin-left: px;">
-                    <img src="https://kona-digital.com/images/ai.png" alt="">
-                </div>
-
-            </div>
-        </div>
-    </div>
-    <h3
-        style="margin: 0 0 70px;text-align: center;font-weight: 600;font-size: 40px;color:rgb(0, 11, 97);margin-top: 5rem;">
-        Q&A</h3>
-    <div class="container">
-        <div class="row" style="margin-right:8rem;margin-left:8rem">
-            <div class="col-sm">
-                <div class="accordion" id="accordionExample">
-                    <div class="accordion-item">
-                        <h2 class="accordion-header">
-                            <button class="accordion-button " type="button" data-bs-toggle="collapse"
-                                data-bs-target="#collapseOne" aria-expanded="true" aria-controls="collapseOne"
-                                style="text-align:center;">
-                                <strong style="padding: 10px 0px;font-weight: 500; font-size: 20px;">End-to-end
-                                    encryption for business messages for iOS Devices #1</strong>
-                            </button>
-                        </h2>
-                        <div id="collapseOne" class="accordion-collapse collapse show"
-                            data-bs-parent="#accordionExample">
-                            <div class="accordion-body">
-                                pariatur cliche reprehenderit, enim eiusmod high life accusamus terry richardson ad
-                                squid. 3 wolf moon officia aute, non cupidatat skateboard dolor brunch. Food truck
-                                quinoa nesciunt laborum eiusmod. Brunch 3 wolf moon tempor, sunt aliqua put a bird
-                                on it
-                                squid single-origin coffee nulla assumenda shoreditch e
-
-
-                            </div>
-                        </div>
-                    </div>
-                    <div class="accordion-item">
-                        <h2 class="accordion-header">
-                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
-                                data-bs-target="#collapseTwo" aria-expanded="false" aria-controls="collapseTwo">
-                                <strong style="padding: 10px 0px;font-weight: 500; font-size: 20px;">Sending media,
-                                    documents, location and contacts</strong>
-                            </button>
-                        </h2>
-                        <div id="collapseTwo" class="accordion-collapse collapse" data-bs-parent="#accordionExample">
-                            <div class="accordion-body">
-                                pariatur cliche reprehenderit, enim eiusmod high life accusamus terry richardson ad
-                                squid. 3 wolf moon officia aute, non cupidatat skateboard dolor brunch. Food truck
-                                quinoa nesciunt laborum eiusmod. Brunch 3 wolf moon tempor, sunt aliqua put a bird
-                                on it
-                                squid single-origin coffee nulla assumenda shoreditch et.
-
-
-                            </div>
-                        </div>
-                    </div>
-                    <div class="accordion-item">
-                        <h2 class="accordion-header">
-                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
-                                data-bs-target="#collapseThree" aria-expanded="false" aria-controls="collapseThree">
-                                <strong style="padding: 10px 0px;font-weight: 500; font-size: 20px;">Get insights on
-                                    key metrics like response time and issue volume</strong>
-                            </button>
-                        </h2>
-                        <div id="collapseThree" class="accordion-collapse collapse" data-bs-parent="#accordionExample">
-                            <div class="accordion-body">
-                                pariatur cliche reprehenderit, enim eiusmod high life accusamus terry richardson ad
-                                squid. 3 wolf moon officia aute, non cupidatat skateboard dolor brunch. Food truck
-                                quinoa nesciunt laborum eiusmod. Brunch 3 wolf moon tempor, sunt aliqua put a bird
-                                on it
-                                squid single-origin coffee nulla assumenda shoreditch et.
-
-
-                            </div>
-                        </div>
-                    </div>
-                    <div class="accordion-item">
-                        <h2 class="accordion-header">
-                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
-                                data-bs-target="#collapseFour" aria-expanded="false" aria-controls="collapseFour">
-                                <strong style="padding: 10px 0px;font-weight: 500; font-size: 20px;">
-                                    Calling unavailable in some countries</strong>
-                            </button>
-                        </h2>
-                        <div id="collapseFour" class="accordion-collapse collapse" data-bs-parent="#accordionExample">
-                            <div class="accordion-body">
-
-                                pariatur cliche reprehenderit, enim eiusmod high life accusamus terry richardson ad
-                                squid. 3 wolf moon officia aute, non cupidatat skateboard dolor brunch. Food truck
-                                quinoa nesciunt laborum eiusmod. Brunch 3 wolf moon tempor, sunt aliqua put a bird
-                                on it
-                                squid single-origin coffee nulla assumenda shoreditch et.
-
-
-                            </div>
-                        </div>
-                    </div>
-
-
-                </div>
-            </div>
-        </div>
-    </div>
-    <div class="container-fluid" style="background: linear-gradient(1deg, #e4edf5, #fff); margin-top: 12rem;">
-        <div class="container">
-            <div class="row">
-                <div class="col-sm" style="text-align: center;align-items: center;">
-                    <h3 style="font-size: 40px;color:rgb(0, 11, 97); margin-top: 10rem;margin-left: 5rem;">Let’s
-                        connect.</h3>
-                    <p>Whether you have a groundbreaking idea or a challenging project <br> in mind, AI Hub is here
-                        to
-                        make it a reality.</p>
-                    <button class="px-4 py-2 rounded  text-white"
-                        style="background:linear-gradient(90deg, #4e3bbf, #a928d8);border: none;padding:10px 24px">Send
-                        Message</button>
-                </div>
-                <div class="col-sm">
-                    <img src="https://kona-digital.com/images/connect.png">
-                </div>
-            </div>
-        </div>
-    </div>
-    <div class="container-fluid">
-        <div class="row" style="margin-left: 8rem;margin-top: 5rem;">
-            <div class="col-sm-3">
-                <img src="	https://kona-digital.com/images/ftlog.png" style="max-height:30px;">
-                <p style="font-size: small;">At our company, we are dedicated to supporting you in the seamless
-                    creation
-                    of exceptional content that is both efficient and high in quality. Our expert team and advanced
-                    AI-powered tools work hand in hand to assist you in effortlessly producing top-notch content
-                    that
-                    captivates your audience.</p>
-            </div>
-            <div class="col-sm-6">
-                <div class="row" style="margin-left: 50px; margin-top: px;">
-                    <div class="col-sm-3">
-                        <strong>Products</strong>
-                        <p>LMS</p>
-                        <P>CRM</P>
-                        <P>HRMS</P>
-                    </div>
-                    <div class="col-sm-3">
-                        <strong>Solutions</strong>
-                        <p>LMS</p>
-                        <P>CRM</P>
-                        <P>HRMS</P>
-                    </div>
-                    <div class="col-sm-3">
-                        <strong>Services</strong>
-                        <p>LMS</p>
-                        <P>CRM</P>
-                        <P>HRMS</P>
-                    </div>
-                    <div class="col-sm-3">
-                        <strong>Resources</strong>
-
-                    </div>
-
-                </div>
-            </div>
-            <div class="col-sm-3">
-                <img src="https://kona-digital.com/images/fticon.png.png">
-            </div>
-        </div>
-    </div>
-    <script> var modal = document.getElementById("myModal");
-
-        // Get the button that opens the modal
-        var btn = document.getElementById("openModalBtn");
-
-        // Get the <span> element that closes the modal
-        var span = document.getElementsByClassName("close")[0];
-
-        // When the user clicks the button, open the modal
-        btn.onclick = function () {
-            modal.style.display = "flex";
-        }
-
-        // When the user clicks on <span> (x), close the modal
-        span.onclick = function () {
-            modal.style.display = "none";
-        }
-
-        // When the user clicks anywhere outside of the modal, close it
-        window.onclick = function (event) {
-            if (event.target == modal) {
-                modal.style.display = "none";
-            }
-        }
-        
-        document.addEventListener('DOMContentLoaded', function () {
-            const whatsappIcon = document.getElementById('whatsapp-icon');
-            const popup = document.getElementById('popup');
-
-            whatsappIcon.addEventListener('click', function () {
-                if (popup.style.display === 'none' || popup.style.display === '') {
-                    popup.style.display = 'block';
-                } else {
-                    popup.style.display = 'none';
-                }
-            });
-
-            document.addEventListener('click', function (event) {
-                if (!whatsappIcon.contains(event.target) && !popup.contains(event.target)) {
-                    popup.style.display = 'none';
-                }
-            });
-        }); 
-        </script>
-    <script src="https://kit.fontawesome.com/72d73f73fa.js" crossorigin="anonymous"></script>
-    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.7/dist/umd/popper.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.min.js"></script>
+  </footer>
 </body>
-
 </html>
